@@ -15,9 +15,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python main.py dashboard --wf
+      - name: Pasang desk.js + update buku besar paper-trade
+        run: python post_build.py
       - name: Commit hasil
         run: |
           git config user.name "dashboard-bot"
           git config user.email "dashboard-bot@users.noreply.github.com"
-          git add docs/index.html
+          git add docs/index.html docs/live_trades.json docs/desk.js
           git diff --cached --quiet || (git commit -m "update dashboard" && git push)
