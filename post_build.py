@@ -12,9 +12,12 @@ STEP = {'1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '4h': 14400, '
 NOW = int(os.environ.get('LEDGER_NOW', time.time()))
 
 html = IDX.read_text(encoding='utf-8')
-tag = '<script src="desk.js"></script>'
+import hashlib
+dj = DOCS / 'desk.js'
+ver = hashlib.md5(dj.read_bytes()).hexdigest()[:8] if dj.exists() else '0'   # ubah isi desk.js -> URL berubah -> cache browser dilewati
+tag = '<script src="desk.js?v=' + ver + '"></script>'
 if tag not in html:
-    html = re.sub(r'<script src="(?:live|tv|grok)\.js"></script>\s*', '', html)
+    html = re.sub(r'<script src="(?:live|tv|grok|desk)\.js[^"]*"></script>\s*', '', html)
     html = html.replace('</body>', tag + '</body>', 1)
     IDX.write_text(html, encoding='utf-8')
 
